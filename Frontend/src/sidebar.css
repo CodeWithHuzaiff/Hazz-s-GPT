@@ -1,0 +1,72 @@
+.sidebar {
+    background-color: #111113;
+    color: #a1a1aa;
+    height: 100vh;
+    width: 260px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px;
+}
+
+.logo-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.logo-btn:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.logo {
+    height: 26px;
+    width: 26px;
+    background-color: #fff;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.history {
+    flex: 1;
+    overflow-y: auto;
+    margin: 14px 0;
+    padding: 0;
+}
+
+.history li {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    font-size: 0.875rem;
+    color: #d4d4d8;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+}
+
+.history li:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.sign {
+    padding-top: 12px;
+    font-size: 0.75rem;
+    color: #71717a;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sign p {
+    margin: 0;
+    color: inherit;
+}
