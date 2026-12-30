@@ -62,7 +62,7 @@ router.post("/chat",async(req,res)=>{
     
     try{
         //finding thread with the help of thread id
-        const thread = await Thread.findOne({threadId});
+        let thread = await Thread.findOne({threadId});
 
         //if not exits then create one...
         if(!thread){
