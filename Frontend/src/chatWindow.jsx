@@ -60,7 +60,7 @@ function chatWindow(){
 
             <Chat></Chat>
 
-            {loading?<RingLoader color="#fff" size={50} />:''}
+            {loading?<RingLoader color="#fff" size={40} />:''}
 
             <div className="chatInput">
                 <div className="userInput">

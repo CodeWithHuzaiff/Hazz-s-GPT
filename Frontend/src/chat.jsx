@@ -1,6 +1,10 @@
 import "./chat.css"
 import {MyContext} from './MyContext.jsx';
 import { useContext} from "react";
+import ReactMarkdown from "react-markdown";
+import rehypeHighligt from "rehype-highlight";
+import "highlight.js/styles/github-dark.css";
+
 function Chat(){
     const {newChat,prevChat}=useContext(MyContext);
     return(
@@ -13,7 +17,7 @@ function Chat(){
                             {
                                 chat.role==="user" ?
                                 <p className="userMessage">{chat.content}</p> :
-                                <p className="assistantMessage">{chat.content}</p>
+                                <ReactMarkdown rehypePlugins={rehypeHighligt}>{chat.content}</ReactMarkdown>
                             }
                         </div>
 

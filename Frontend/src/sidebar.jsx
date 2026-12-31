@@ -17,7 +17,7 @@ function Sidebar(){
 
             {/* sign */}
             <div className="sign">
-                <p>Developed by Huzaif &hearts;</p>
+                <p>Developed by Huzaif with &hearts;</p>
             </div>
 
         </section>  
