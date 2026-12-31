@@ -1,11 +1,11 @@
 import "./chatWindow.css"
 import Chat from './chat.jsx';
 import {MyContext} from './MyContext.jsx';
-import { useContext, useState } from "react";
+import { useContext, useState ,useEffect} from "react";
 import { RingLoader } from "react-spinners";
 
 function chatWindow(){
-    const {prompt,setPrompt,reply,setReply,currThreadId}=useContext(MyContext);
+    const {prompt,setPrompt,reply,setReply,currThreadId,prevChat,setPrevChat}=useContext(MyContext);
     //for the time period of getting a responce
     const [loading,setLoading]=useState(false);
 
@@ -31,6 +31,23 @@ function chatWindow(){
         }
         setLoading(false);//as Response is Generated
     }
+
+    // Append new newChats to prevC using useEffect
+    useEffect(()=>{
+        if(prompt && reply){
+            setPrevChat(prevChat => (
+                [...prevChat,{
+                        role:"user",
+                        content:prompt
+                    },{
+                        role:"assistant",
+                        content:reply
+                }]
+            ))
+        }
+        setPrompt("");
+    },[reply])
+
     return(
         <div className="chatWindow">
             

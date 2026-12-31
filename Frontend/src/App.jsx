@@ -12,11 +12,17 @@ function App() {
   //for generating new threadId
   const [currThreadId,setCurrThreadId]=useState(uuidv4());
 
+  //For loading chats
+  const [prevChat,setPrevChat]=useState([]);
+  const [newChat,setNewChat]=useState(true);
+
   // provider values
   const providerValues={
     prompt,setPrompt,
     reply,setReply,
-    currThreadId,setCurrThreadId
+    currThreadId,setCurrThreadId,
+    prevChat,setPrevChat,
+    newChat,setNewChat
   };
   
   return (
