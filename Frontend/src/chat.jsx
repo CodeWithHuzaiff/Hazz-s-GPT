@@ -12,10 +12,10 @@ function Chat(){
     //for latest reply we create typing effect
     useEffect(()=>{
         if(!prevChat?.length) return;
-        const content=reply.split(" ");//word by word split
+        const content=reply.split(" ");//word by word split - it formed an array of the AI generated reply
         let idx=0;
         const interval=setInterval(()=>{
-            setLatestReply(content.slice(0,idx+1).join(" "));
+            setLatestReply(content.slice(0,idx+1).join(" "));//takes the array from start to idx and joins them with space
             idx++;
             if(idx >= content.length){
                 clearInterval(interval);
@@ -42,6 +42,7 @@ function Chat(){
 
                     )
                 }
+                {/* Latest Reply with typing Effect*/}
                 {
                     prevChat. length > 0 && latestReply !== null &&
                     <div className="assistantDiv" key={"typing"}>

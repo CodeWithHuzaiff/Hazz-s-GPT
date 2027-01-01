@@ -1,5 +1,20 @@
 import "./sidebar.css"
+import { MyContext} from "./MyContext";
+import { useContext ,useEffect} from "react";
 function Sidebar(){
+    const {allChats,setAllChats,currThreadId}=useContext(MyContext);
+    const getAllChats=async()=>{
+        const response=await fetch("http://localhost:3000/api/thread")
+        const data=await response.json()
+        const filteredData= data.map(thread=>({threadId:thread.threadId,title:thread.title}));
+        // console.log(data)
+        // console.log(filteredData)
+        setAllChats(filteredData)
+    }
+    useEffect(()=>{
+        getAllChats();
+    },[])
+
     return(
         <section className="sidebar">
             {/* new chat button */}
@@ -10,9 +25,13 @@ function Sidebar(){
             
             {/* history */}
             <ul className="history">
-                <li>Thread 1</li>
-                <li>Thread 2</li>
-                <li>Thread 3</li>
+                {
+                    allChats?.map((thread,idx)=>(
+                        <li key={idx} className="history">
+                            {thread.title}
+                        </li>
+                    ))
+                }
             </ul>
 
             {/* sign */}

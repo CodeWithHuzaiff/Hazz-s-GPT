@@ -16,13 +16,17 @@ function App() {
   const [prevChat,setPrevChat]=useState([]);
   const [newChat,setNewChat]=useState(true);
 
+  //For displaying all chats on sidebar
+  const [allChats,setAllChats]=useState([]);
+
   // provider values
   const providerValues={
     prompt,setPrompt,
     reply,setReply,
     currThreadId,setCurrThreadId,
     prevChat,setPrevChat,
-    newChat,setNewChat
+    newChat,setNewChat,
+    allChats,setAllChats
   };
   
   return (
